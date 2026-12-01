@@ -134,5 +134,4 @@ int main(){
     sigprocmask(SIG_SETMASK, &old, NULL);
     printf("Сервер завершил работу\n");
     return EXIT_SUCCESS;
-    
 }
