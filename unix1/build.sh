@@ -81,7 +81,7 @@ case "$src" in
                 pdfname = "$outname.pdf"
                 ;;
         esac
-        jobname=$(pdfname%.tex)
+        jobname=$(pdfname%.pdf)
         pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$tmpdir" -jobname="$jobname" "$src" >"$tmpdir/build.log" 2>&1 || {
             echo "Ошибка компиляции LaTeX" >&2
             exit 5
