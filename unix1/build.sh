@@ -73,7 +73,7 @@ case "$src" in
             echo "pdflatex не найден" >&2
             exit 5
         fi
-        case "$output" in
+        case "$outname" in
             *.pdf)
                 pdfname = $outname
                 ;;
