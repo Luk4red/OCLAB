@@ -75,18 +75,18 @@ case "$src" in
         fi
         case "$outname" in
             *.pdf)
-                pdfname = $outname
+                pdfname=$outname
                 ;;
             *)
-                pdfname = "$outname.pdf"
+                pdfname="$outname.pdf"
                 ;;
         esac
-        jobname=$(pdfname%.pdf)
+        jobname=$(pdfname%.tex)
         pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$tmpdir" -jobname="$jobname" "$src" >"$tmpdir/build.log" 2>&1 || {
             echo "Ошибка компиляции LaTeX" >&2
             exit 5
         }
-        outname = $pdfname
+        outname=$pdfname
         ;;
     *)
         echo "Неизвестный тип файла: $src" >&2
