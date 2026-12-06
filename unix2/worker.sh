@@ -13,8 +13,8 @@ do
     file_count=1
     while true
     do
-        file_count=$(printf "%30d" "$file_count")
-        file_path="$DIR/file_count"
+        file_name=$(printf "%030d" "$file_count")
+        file_path="$DIR/$file_name"
         if [ ! -e "$file_path" ]
         then
             echo "container $ID" > "$file_path"
