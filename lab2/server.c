@@ -59,6 +59,7 @@ int main(){
     }
     memset(&act, 0, sizeof(act));
     act.sa_handler = on_sigint;
+    sigemptyset(&act.sa_mask);
     if(sigaction(SIGINT, &act, NULL)==-1){
         perror("sigaction SIGINT");
         close(server);
@@ -110,7 +111,6 @@ int main(){
             }else{
                 printf("Дополнительный клиент закрыт fd=%d\n",new_client);
                 close(new_client);
-                continue;
             }
     }
     if(client!=-1 && FD_ISSET(client, &read_set)){
