@@ -1,0 +1,6 @@
+login pass_ok otp_ok allow
+login pass_ok otp_ok deny
+login pass_ok otp_err deny
+login pass_err deny
+login cancel
+login pass_ok otp_ok allow

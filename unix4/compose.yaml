@@ -1,0 +1,25 @@
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  
+  worker:
+    build: .
+    command: python -u worker.py
+    restart: on-failure
+    depends_on:
+      redis:
+        condition: service_healthy
+  
+  manager:
+    build: .
+    command: python main.py
+    volumes:
+      - ./traces.txt:/app/traces.txt:ro
+    depends_on:
+      redis:
+        condition: service_healthy
