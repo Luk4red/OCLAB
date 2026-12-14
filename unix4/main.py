@@ -1,24 +1,44 @@
 import json
 import uuid
 import redis
+import time
+import signal
 
-db = redis.Redis(host="redis", decode_responses=True)
+running = True
+def stop(signum, frame):
+    global running
+    running = False
+
+signal.signal(signal.SIGTERM, stop)
+signal.signal(signal.SIGINT, stop)
+
+db = redis.Redis(host="redis", decode_responses=True, socket_connect_timeout=3, socket_timeout=4)
+
+def check_stop():
+    if not running:
+        raise SystemExit("Менеджер остановлен из-за сигнала")
 
 def build(traces):
     key = "результат: " + uuid.uuid4().hex
     pipe = db.pipeline()
     for trace in traces:
+        check_stop()
         task = [key, trace]
         pipe.rpush("tasks", json.dumps(task))
+    check_stop()
     pipe.execute()
 
     states = [""]
     finals = []
     for i in range(len(traces)):
-        result = db.blpop(key, timeout=10)
-        if result is None:
-            print("Нет ответа от воркера")
-            break
+        deadline = time.monotonic() + 10
+        result = None
+        while result is None:
+            check_stop()
+            if time.monotonic() >= deadline:
+                raise SystemExit("Воркер не отвечает")
+            result = db.blpop(key, timeout=1)
+        check_stop()
         prefixes = json.loads(result[1])
         for prefix in prefixes:
             if prefix not in states:
@@ -80,6 +100,9 @@ if len(traces) == 0:
     exit(1)
 try:
     states, finals = build(traces)
+    check_stop()
     print_table(states, finals, events)
 except redis.RedisError as error:
     print("Ошибка редиски:", error)
+finally:
+    db.close()

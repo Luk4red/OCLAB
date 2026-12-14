@@ -9,7 +9,9 @@ services:
   
   worker:
     build: .
-    command: python -u worker.py
+    command: ["python", "-u", "worker.py"]
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
     restart: on-failure
     depends_on:
       redis:
@@ -17,7 +19,9 @@ services:
   
   manager:
     build: .
-    command: python main.py
+    command: ["python", "-u", "main.py"]
+    stop_signal: SIGTERM
+    stop_grace_period: 15s
     volumes:
       - ./traces.txt:/app/traces.txt:ro
     depends_on:
