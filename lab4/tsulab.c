@@ -61,7 +61,7 @@ static int tsulab_show(struct seq_file *m, void *v){
         step = READ_ONCE(jobs[i].step);
         seq_printf(m, "работа %d: ", jobs[i].id);
         if(step==0) seq_puts(m, "в очереди\n");
-        else if(step>jobs[i].steps) seq_puts(m, "завершился\n");
+        else if(step>jobs[i].steps) seq_puts(m, "завершена\n");
         else seq_printf(m, "этап %d/%d\n", step, jobs[i].steps); 
     }
     mutex_unlock(&lock);
